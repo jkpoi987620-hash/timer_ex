@@ -1,0 +1,240 @@
+@import url(http://fonts.googleapis.com/css?family=Orbitron);
+
+*{margin: 0; padding: 0; box-sizing: border-box;}
+ul,li{list-style: none;}
+a{text-decoration: none; user-select: none;}
+body{font-family: "Orbitron";}
+
+#wrap{
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  min-width: 1400px;
+  min-height: 768px;
+  background-image: url(../img/bg_morning.jpg);
+  background-size: cover;
+  transition: 2s;
+}
+
+#wrap h1{
+  width: 90px;
+  height: 80px;
+  position: fixed;
+  top: 30px; left: 60px;
+  background: url(../img/logo_b.png) left top/contain no-repeat;
+  text-indent: -9999px;/*글자가 안보이도록 브라우저 밖으로 이동시킴*/
+}
+/*주메뉴*/
+#gnb{
+  position: fixed;
+  top: 50px; right: 200px;
+  display: flex;
+  gap: 30px;
+}
+#gnb a{
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+}
+/*sns*/
+#sns{
+  position: fixed;
+  top: 50px; right: 50px;
+  display: flex;
+  gap: 20px;
+}
+#sns i{
+  font-size: 18px;
+  color: #555;
+}
+
+/*텍스트 박스*/
+article{
+  position: fixed;
+  top: 350px;
+  left: 150px;
+  width: 450px;
+}
+article p{
+  font-size: 50px;
+  color: #666;
+}
+article p strong{color: #111;}
+article em{
+  font-size: 14px;
+  font-style: normal;
+  color: #333;
+}
+
+/*모바일 프레임*/
+figure{
+  position: absolute;
+  top: 200px; right: -300px;
+  width: 1226px;
+  height: 809px;
+  background: url(../img/phone_morning.png);
+  transition: 2s;
+}
+
+figure p{
+  position: absolute;
+  top: 100px; left: 137px;
+  width: 540px;
+  height: 307px;
+  overflow: hidden;
+  font-size: 60px;
+  font-weight: bold;
+  color: #333;
+  line-height: 4.6;
+  padding-left: 50px;
+}
+figure p span{
+  position:  relative;
+  z-index: 5;
+}
+
+/*테마버튼*/
+nav{
+  position: fixed;
+  bottom: 70px;
+  left: 6%;
+  width: 88%;
+  z-index: 1;
+}
+nav ul{
+  display: flex;
+}
+nav ul li{
+  width: 25%;
+  padding: 0 1%;
+}
+nav ul li a{
+  display: block;
+  width: 100%;
+  height: 35px;
+  background-color: #fff;
+  color: #111;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 35px;
+  letter-spacing: 3px;
+  padding-left: 30px;
+  opacity: 0.6;
+}
+nav li a:hover,
+nav li.on a{
+  background-color: #111;
+  color: #ddd;
+  opacity: 0.9;
+}
+
+/*배경 구름*/
+#wrap>img:nth-child(1){
+  position: absolute;
+  top: 0; left: -1146px;
+  animation: ani1 110s linear infinite;
+  opacity: 0.8;
+}
+#wrap>img:nth-child(2){
+  position: absolute;
+  top: 20px; left: 0;
+  animation: ani2 100s linear infinite;
+  opacity: 0.8;
+}
+
+/*모바일 안쪽 구름*/
+figure p img:nth-of-type(1){
+  width: 600px;
+  height: auto;
+  position: absolute;
+  top: 30px; left: -600px;
+  animation: ani3 110s linear infinite;
+  z-index: 4;
+}
+figure p img:nth-of-type(2){
+  width: 700px;
+  height: auto;
+  position: absolute;
+  top: 20px; left: 0px;
+  animation: ani4 100s linear infinite;
+  z-index: 4;
+}
+
+/*구름 모션*/
+@keyframes ani1{
+  0%{left: -1146px;}
+  100%{left: 1950px;}
+}
+@keyframes ani2{
+  0%{left: 0;}
+  50%{left: 1950px; opacity: 0;}
+  50.001%{left: -1840px; opacity: 0.8;}
+  100%{left: 0;}
+}
+
+@keyframes ani3{
+  0%{left: -600px;}
+  100%{left: 540px;}
+}
+@keyframes ani4{
+  0%{left: 0;}
+  50%{left: 540px; opacity: 0;}
+  50.001%{left: -700px; opacity: 1;}
+  100%{left: 0;}
+}
+
+/*시간별 테마 변경*/
+/*아침테마*/
+#wrap.morning{background-image: url(../img/bg_morning.jpg);}
+#wrap.morning h1{background-image: url(../img/logo_b.png);}
+#wrap.morning #gnb a{color: #555;}
+#wrap.morning #sns i{color: #555;}
+#wrap.morning figure{
+  background-image: url(../img/phone_morning.png);
+}
+#wrap.morning figure p{color: #333;}
+#wrap.morning article p{color: #666;}
+#wrap.morning article p strong{color: #111;}
+#wrap.morning article em{color: #333;}
+
+
+/*오후테마*/
+#wrap.afternoon{background-image: url(../img/bg_afternoon.jpg);}
+#wrap.afternoon h1{background-image: url(../img/logo_b.png);}
+#wrap.afternoon #gnb a{color: #555;}
+#wrap.afternoon #sns i{color: #555;}
+#wrap.afternoon figure{
+  background-image: url(../img/phone_afternoon.png);
+}
+#wrap.afternoon figure p{color: #333;}
+#wrap.afternoon article p{color: #666;}
+#wrap.afternoon article p strong{color: #111;}
+#wrap.afternoon article em{color: #333;}
+
+
+/*저녁테마*/
+#wrap.evening{background-image: url(../img/bg_evening.jpg);}
+#wrap.evening h1{background-image: url(../img/logo_w.png);}
+#wrap.evening #gnb a{color: #fff;}
+#wrap.evening #sns i{color: #fff;}
+#wrap.evening figure{
+  background-image: url(../img/phone_evening.png);
+}
+#wrap.evening figure p{color: #fff;}
+#wrap.evening article p{color: #444;}
+#wrap.evening article p strong{color: #fff;}
+#wrap.evening article em{color: #333;}
+
+
+/*밤테마*/
+#wrap.night{background-image: url(../img/bg_night.jpg);}
+#wrap.night h1{background-image: url(../img/logo_w.png);}
+#wrap.night #gnb a{color: #fff;}
+#wrap.night #sns i{color: #fff;}
+#wrap.night figure{
+  background-image: url(../img/phone_night.png);
+}
+#wrap.night figure p{color: #fff;}
+#wrap.night article p{color: #bbb;}
+#wrap.night article p strong{color: #fff;}
+#wrap.night article em{color: #888;}
